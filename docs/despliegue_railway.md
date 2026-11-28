@@ -95,3 +95,12 @@ recomendable para lazos de control cerrados con inversores.
 4. `POST /api/v1/control/current` con `-40` → en Modbus, `0x0021` ≈ −400 cuentas.
 5. Reinicio del servicio → el contenedor vuelve a arrancar con SoC inicial
    (aún sin persistencia de estado; Fase 6).
+
+## 7. Problemas conocidos
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `FileNotFoundError: /app/app/battery/data/lfp_ocv.csv` al arrancar | `.dockerignore` con un patrón `data` sin anclar excluía `app/battery/data` del contexto de build | Patrón anclado `/data` (ya corregido). El `Dockerfile` ahora falla en build si falta el CSV |
+| El servicio arranca pero sin curva propia | Despliegue antiguo | Revisa que el build use el commit que incluye `app/battery/data/lfp_ocv.csv` |
+| Modbus no conecta desde fuera | Falta el TCP Proxy o apunta al puerto equivocado | TCP Proxy → puerto destino **1502** |
+| SoC vuelve a 62 % tras cada deploy | Sin volumen montado | Monta un volumen en `/data` y mantén `BMS_PERSIST=1` |

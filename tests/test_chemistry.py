@@ -48,3 +48,23 @@ def test_parametros_coherentes() -> None:
 def test_csv_inexistente() -> None:
     with pytest.raises(FileNotFoundError):
         load_ocv_csv("no_existe.csv")
+
+
+def test_ruta_explicita_inexistente_es_error() -> None:
+    with pytest.raises(FileNotFoundError):
+        default_chemistry(100.0, "no_existe.csv")
+
+
+def test_respaldo_si_falta_el_csv_por_defecto(monkeypatch, tmp_path) -> None:
+    import app.battery.chemistry as chemistry_module
+
+    monkeypatch.setattr(chemistry_module, "DEFAULT_OCV_CSV", tmp_path / "no_existe.csv")
+    chemistry = chemistry_module.default_chemistry(100.0)
+    assert len(chemistry.ocv_points) >= 15
+    assert chemistry.ocv(100.0) > chemistry.ocv(0.0)
+
+
+def test_la_curva_incluida_en_codigo_coincide_con_el_csv() -> None:
+    from app.battery.chemistry import BUILTIN_OCV_POINTS
+
+    assert BUILTIN_OCV_POINTS == load_ocv_csv(DEFAULT_OCV_CSV)

@@ -3,10 +3,39 @@
 from __future__ import annotations
 
 import csv
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
+log = logging.getLogger(__name__)
+
 DEFAULT_OCV_CSV = Path(__file__).parent / "data" / "lfp_ocv.csv"
+
+# Respaldo si el CSV no está disponible en el despliegue (misma curva que el archivo).
+BUILTIN_OCV_POINTS: tuple[tuple[float, float], ...] = (
+    (0.0, 3.000),
+    (5.0, 3.150),
+    (10.0, 3.210),
+    (15.0, 3.240),
+    (20.0, 3.260),
+    (25.0, 3.270),
+    (30.0, 3.280),
+    (35.0, 3.285),
+    (40.0, 3.290),
+    (45.0, 3.295),
+    (50.0, 3.300),
+    (55.0, 3.305),
+    (60.0, 3.310),
+    (65.0, 3.315),
+    (70.0, 3.320),
+    (75.0, 3.325),
+    (80.0, 3.330),
+    (85.0, 3.335),
+    (90.0, 3.345),
+    (95.0, 3.380),
+    (98.0, 3.420),
+    (100.0, 3.450),
+)
 
 
 def load_ocv_csv(path: str | Path) -> tuple[tuple[float, float], ...]:
@@ -103,7 +132,19 @@ class Chemistry:
 
 def default_chemistry(capacity_ah: float = 100.0, ocv_csv: str | Path | None = None) -> Chemistry:
     """Química LFP con la curva OCV del CSV (o la incluida por defecto)."""
-    points = load_ocv_csv(ocv_csv or DEFAULT_OCV_CSV)
+    if ocv_csv:
+        # Ruta explícita: si no existe, es un error de configuración.
+        points = load_ocv_csv(ocv_csv)
+    else:
+        try:
+            points = load_ocv_csv(DEFAULT_OCV_CSV)
+        except FileNotFoundError:
+            log.warning(
+                "No se encontró %s; se usa la curva OCV incluida en el código",
+                DEFAULT_OCV_CSV,
+            )
+            points = BUILTIN_OCV_POINTS
+
     # Las resistencias escalan inversamente con la capacidad (celdas mayores = menos R).
     scale = 100.0 / max(1.0, capacity_ah)
     return Chemistry(

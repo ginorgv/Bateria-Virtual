@@ -1,10 +1,14 @@
+# Contexto de build de Docker.
+# OJO: un patrón sin "/" inicial coincide en cualquier nivel. "data" excluía
+# también app/battery/data/ (curva OCV). Por eso se ancla todo con "/".
 .git
 .gitignore
-.venv
+/.venv
+/.env
 __pycache__
 *.pyc
-.pytest_cache
-tests
-docs
-data
-*.md
+/.pytest_cache
+/tests
+/docs
+/data
+/*.md

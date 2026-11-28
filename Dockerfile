@@ -19,6 +19,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
+# Falla en build si la curva OCV no llegó a la imagen (p. ej. por un .dockerignore mal escrito).
+RUN test -f app/battery/data/lfp_ocv.csv
+
 RUN useradd --create-home --uid 10001 bms \
     && mkdir -p /data \
     && chown -R bms:bms /data
