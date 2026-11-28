@@ -84,3 +84,13 @@ ws.onmessage = (event) => console.log(JSON.parse(event.data).soc_pct);
 - Control desde el panel: `-70 A` aplicados y reflejados en < 0,5 s.
 - 61 tests en verde, incluidos los 4 del WebSocket (estado, token, dos clientes y
   contador en `/health`).
+
+## 5. Vista de ejemplo en PDF
+
+[`vista_ejemplo.pdf`](vista_ejemplo.pdf) recoge el panel en reposo, en descarga y en
+fallo, además de la página de controles.
+
+```powershell
+.\.venv\Scripts\pip install -r requirements-docs.txt
+.\.venv\Scripts\python scripts\generar_pdf_ejemplo.py
+```

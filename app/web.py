@@ -95,7 +95,7 @@ DASHBOARD_HTML = """<!doctype html>
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="cells-panel">
     <h2>Celdas</h2>
     <table>
       <thead><tr><th>#</th><th>V (mV)</th><th>T (°C)</th><th>Balanceo</th><th>Nivel</th></tr></thead>
@@ -103,14 +103,14 @@ DASHBOARD_HTML = """<!doctype html>
     </table>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="alarms-panel">
     <h2>Alarmas y límites</h2>
     <div class="chips" id="alarms"></div>
     <div style="height:8px"></div>
     <div class="chips" id="reasons"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="controls-panel">
     <h2>Controles</h2>
     <div class="controls">
       <label>Corriente (A, + carga / − descarga)

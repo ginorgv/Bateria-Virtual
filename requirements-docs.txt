@@ -1,0 +1,3 @@
+# Solo para generar documentacion (PDF de ejemplo con capturas).
+fpdf2==2.8.5
+Pillow==11.3.0
