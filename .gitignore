@@ -1,8 +1,10 @@
-.venv/
+# OJO: los patrones sin "/" inicial coinciden en cualquier nivel.
+# "/data/" solo excluye la carpeta de trazas de la raíz; app/battery/data/ se versiona.
+/.venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
-.env
-data/
+/.pytest_cache/
+/.ruff_cache/
+/.env
+/data/
 *.log

@@ -1,0 +1,26 @@
+# Curva OCV de una celda LiFePO4 (LFP) a 25 °C en reposo.
+# Fuente: curva típica de fabricante 100 Ah; editable sin tocar código.
+# soc_pct, ocv_v
+soc,ocv_v
+0,3.000
+5,3.150
+10,3.210
+15,3.240
+20,3.260
+25,3.270
+30,3.280
+35,3.285
+40,3.290
+45,3.295
+50,3.300
+55,3.305
+60,3.310
+65,3.315
+70,3.320
+75,3.325
+80,3.330
+85,3.335
+90,3.345
+95,3.380
+98,3.420
+100,3.450
