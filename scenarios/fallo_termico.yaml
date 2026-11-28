@@ -1,0 +1,17 @@
+# Fallo térmico: el sensor reporta 42 °C de más durante 20 min mientras carga.
+name: fallo_termico
+duration_h: 6
+dt_s: 2
+seed: 42
+initial_soc_pct: 55
+ambient_c: 35
+log_every_s: 60
+
+profile:
+  - until_h: 6
+    power_w: 1800
+
+faults:
+  - t_h: 0.5
+    code: overtemp
+    duration_s: 1200

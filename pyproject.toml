@@ -1,0 +1,10 @@
+[project]
+name = "bms-virtual"
+version = "0.1.0"
+description = "BMS virtual + batería LiFePO4 16S consumible por Modbus TCP y HTTP"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

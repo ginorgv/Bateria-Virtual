@@ -1,0 +1,19 @@
+# Fallo de celda: sobretensión forzada en la celda 7 mientras se descarga.
+name: fallo_celda
+duration_h: 2
+dt_s: 1
+seed: 42
+initial_soc_pct: 70
+ambient_c: 22
+log_every_s: 60
+
+profile:
+  - until_h: 2
+    current_a: -40
+
+faults:
+  - t_h: 0.25
+    code: cell_ov
+    cell: 7
+    magnitude: 0.5
+    duration_s: 300
