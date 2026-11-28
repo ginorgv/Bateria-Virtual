@@ -18,6 +18,11 @@ límites dinámicos con motivo.
 
 ## Arranque local
 
+**Windows (lo más rápido)**: doble clic en `iniciar_local.bat` (crea el entorno,
+instala dependencias, arranca el servicio y abre el dashboard).
+
+Manual:
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements-dev.txt
